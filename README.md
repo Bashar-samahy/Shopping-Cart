@@ -107,6 +107,20 @@ From the project root, run:
 
 $ mvn test
 
+Jenkins Pipeline
+----------------------
+The repository includes a `Jenkinsfile` with Maven, OWASP Dependency-Check, and SonarQube stages.
+
+Configure these tools in Jenkins under Manage Jenkins -> Tools:
+
+- JDK tool name: `jdk-17`
+- Maven tool name: `maven-3.9`
+- Dependency-Check CLI tool name: `Dependency-Check 12.1.0`
+
+The OWASP Dependency-Check Jenkins plugin version `5.6.5` is compatible with the pipeline steps used here. Dependency-Check `12.1.0` requires Java 11 or newer at runtime, so the pipeline uses JDK 17. The application itself remains compiled for Java 8 because it uses Spring Boot `1.5.3.RELEASE`.
+
+Configure a SonarQube installation named `sonarqube` in Jenkins. For faster and more reliable NVD updates, add an NVD API key to the Dependency-Check tool configuration or Jenkins credentials according to the plugin documentation.
+
 Tools & Interfaces
 ----------------------
 HAL REST Browser
